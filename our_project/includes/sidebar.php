@@ -1,21 +1,21 @@
-<aside class="flex flex-col justify-between shadow-[1px_1px_0px] shadow-gray-300 font-semibold text-[1em] text-gray-500 w-[20%] h-[800px]">
-    <div class="shadow-[1px_1px_0px] shadow-gray-300 h-full">
-        <div class="h-[40%] p-8 flex flex-col justify-between">
+<aside class="flex flex-col justify-between border-r border-gray-200 font-semibold text-gray-500 w-[18%] h-screen sticky top-0 bg-white">
+    <div class="h-full">
+        <div class="p-8 flex flex-col gap-8">
             <div class="hover:text-primary flex gap-2 items-center">
                 <i class="mr-2 text-md fa-solid fa-house"></i>
                 <a href="dashboard.php">Dashboard</a>
             </div>
             <div class="hover:text-primary flex gap-2 items-center">
                 <i class="mr-2 text-xl fa-solid fa-users"></i>
-                <a href="dashboard.php">Alumni Approvals</a>
+                <a href="alumni-approvals.php">Alumni Approvals</a>
             </div>
             <div class="hover:text-primary flex gap-2 items-center">
                 <i class="mr-2 text-xl fa-solid fa-book-open"></i>
-                <a href="dashboard.php">Story Approvals</a>
+                <a href="story-approvals.php">Story Approvals</a>
             </div>
             <div class="hover:text-primary flex gap-2 items-center">
                 <i class="mr-2 text-xl fa-solid fa-chart-simple"></i>
-                <a href="dashboard.php">Stats</a>
+                <a href="stats.php">Stats</a>
             </div>
         </div>
     </div>

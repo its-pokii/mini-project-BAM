@@ -18,6 +18,11 @@ if (isset($_SESSION['success'])) {
 
 $old = $_SESSION['user_input'] ?? [];
 unset($_SESSION['user_input']);
+
+function old($key) {
+    return isset($old[$key]) ? htmlspecialchars($old[$key]) : '';
+}
+
 ?>
 
 <!DOCTYPE html>

@@ -13,5 +13,5 @@
         <!-- Lucide Icons -->
         <script src="https://unpkg.com/lucide@latest"></script>
     </head>
-    <body class="overflow-hidden font-['Roboto'] bg-gray-50">
+    <body class="overflow-scroll font-['Roboto'] bg-gray-50">
         

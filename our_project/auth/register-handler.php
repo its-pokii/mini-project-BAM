@@ -16,6 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if ($_POST['role'] == 'student') {
 
         // ====DATA====
+        $_SESSION['user_input'] = $_POST;
         $first_name = sanitize_input($_POST['first_name']);
         $last_name = sanitize_input($_POST['last_name']);
         $email = sanitize_input($_POST['email']);
@@ -188,6 +189,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     
     else if($_POST['role'] == 'alumni') {
         // ====DATA====
+        $_SESSION['user_input'] = $_POST;
         $first_name = sanitize_input($_POST['first_name']);
         $last_name = sanitize_input($_POST['last_name']);
         $email = sanitize_input($_POST['email']);

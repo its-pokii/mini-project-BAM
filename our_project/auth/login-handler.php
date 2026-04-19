@@ -34,8 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if (!password_verify($password, $user_info['password'])) {
                 $login_errors[] = "Incorrect password. Please try again";
             } elseif ($user_info['verified'] == 0) {
-                $login_errors[] = "Please verify your email before logging in. Check your inbox";
-            } elseif ($user_info['status'] != 'accepted') {
+                $login_errors[] = "Please verify your email before logging in.";
+            } elseif ($user_info['status'] != 'accepted' && $user_info['role'] !== 'admin') {
                 if ($user_info['role'] == 'alumni') {
                     $login_errors[] = "Your account is pending admin approval";
                 } else {
@@ -47,16 +47,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $_SESSION['user_id'] = $user_info['id'];
                 $_SESSION['role'] = $user_info['role'];
                 
-                if ($user_info['role'] == 'student') {
-                    header("Location: ../student/test_student.php");
-                    exit;
-                } elseif ($user_info['role'] == 'alumni') {
-                    header("Location: ../alumni/dashboard_alumni.php");
-                    exit;
+                // Direct Steering
+                if ($user_info['role'] === 'admin') {
+                    header("Location: ../admin/dashboard.php");
+                } elseif ($user_info['role'] === 'alumni') {
+                    header("Location: ../alumni/dashboard.php");
                 } else {
-                    header("Location: ../admin/dashboard_admin.php");
-                    exit;
+                    header("Location: ../student/dashboard.php");
                 }
+                exit;
             }
         }
     }
